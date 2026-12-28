@@ -17,6 +17,10 @@ xcuserdata/
 .build/
 .swiftpm/
 
+# Python
+__pycache__/
+*.py[cod]
+
 # CocoaPods / Carthage (if ever used)
 Pods/
 Carthage/Build/
@@ -32,10 +36,6 @@ Local.xcconfig
 # Local agent / tooling state
 .claude-flow/
 .claude/
-
-# Swift package build products
-.build/
-.swiftpm/
 
 # Evaluation runs (raw results are large and machine-specific)
 eval-*.jsonl

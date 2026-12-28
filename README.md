@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/luca-fogel/solvr-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/luca-fogel/solvr-ai/actions/workflows/ci.yml)
 
-Photograph a maths problem. Get the working, and the lesson behind it.
+Photograph a math problem. Get the working, and the lesson behind it.
 
 A native **iOS and Mac Catalyst** app in Swift and SwiftUI. Point the camera at a
 problem — or type it — and it returns step-by-step working with the reason for
@@ -44,7 +44,7 @@ screen. That is a stronger claim than it sounds — it was not true until this
 release, and the [engineering notes](docs/ENGINEERING-NOTES.md) explain what a
 photograph of an integral produced while it was false.
 
-Maths is rendered as real typeset notation through KaTeX in a web view, not as
+Math is rendered as real typeset notation through KaTeX in a web view, not as
 plain-text approximations of fractions and integrals. Anything that will not
 typeset is shown as what the model wrote, in monospace, saying so — never in
 red.
@@ -160,7 +160,7 @@ and the traps are not where you would expect. The full write-up is in
 [docs/ENGINEERING-NOTES.md](docs/ENGINEERING-NOTES.md); the headline is this:
 
 **`"\frac{d}{dx}"` is valid JSON.** `\f` is a form feed, so a strict parse
-succeeds and hands back `"<FF>rac{d}{dx}"` — mangled maths, no error raised
+succeeds and hands back `"<FF>rac{d}{dx}"` — mangled math, no error raised
 anywhere. Any pipeline that tries strict parsing first and repairs only on
 failure will silently corrupt every fraction it is given. Repair therefore runs
 *before* the first decode attempt, and a test asserts the corruption to keep that
@@ -183,7 +183,7 @@ The fix is not a better converter. It is that the converter is *checked*, by the
 only thing qualified to check it. `swift test` loads the app's own
 `katex.min.js` into a `JSContext` — `renderToString` needs no DOM, eight
 milliseconds to load, half a millisecond a string — and asserts that no
-conversion breaks a string that already rendered, over the maths the model
+conversion breaks a string that already rendered, over the math the model
 actually wrote in the published records. It found two live regressions on the
 first run.
 
@@ -233,7 +233,7 @@ correct on the phone, at 6–15 s per surface rather than the Mac's 4.
 Which is the finding worth keeping: a Mac is not a phone, and a number measured
 on the wrong one is a number about the wrong thing.
 
-The nine failures on the left are not the model getting the maths wrong. Three
+The nine failures on the left are not the model getting the math wrong. Three
 were a refusal — `x³ · sin(x)` trips a guardrail, `x^3 * sin(x)` does not — and
 six were the model generating past its own 4,096-token window: on a six-number
 data set, and on a lesson it was allowed three sections to write. The render
@@ -327,7 +327,7 @@ epochs":
 | schema clean — steps | 88% | **95%** | 93% | **95%** |
 | schema clean — lesson | 90% | **98%** | **98%** | **98%** |
 | schema clean — formulas | **60%** | 57% | 50% | 56% |
-| **maths correct** | **76%** | 63% | 63% | 57% |
+| **math correct** | **76%** | 63% | 63% | 57% |
 | thin answers (≤1 step) | **8/42** | 17/43 | 18/43 | 17/42 |
 | LaTeX renders | 99% | 99% | 99% | 99% |
 
@@ -349,7 +349,7 @@ measurement rather than an argument:
   handover proposed filtering the data on step count; there is nothing to filter.
 - **Nothing is truncated.** `max_seq_length: 1792` against a measured maximum of
   1,725 tokens and a p99 of 1,602.
-- **The maths in the training data is right.** Nobody had ever checked — the
+- **The math in the training data is right.** Nobody had ever checked — the
   target validator checks that LaTeX *renders*, and the answer graders had only
   ever been run on evaluation responses. `tools/finetune/check_targets.py` solves
   the templated problems itself and grades the teacher: **169 of 169 decided
@@ -371,7 +371,7 @@ One more result worth keeping: validation loss said @525 was far better than @60
 batches predicted nothing that mattered.
 
 **Recommendation, unchanged and now better founded: do not ship it.** The
-criterion was fixed before the run — an arm ships only if maths correctness is at
+criterion was fixed before the run — an arm ships only if math correctness is at
 least base's and schema compliance on steps and lesson is at least base's. @225
 meets the second half and misses the first by thirteen points. What stays in the
 repo is the negative result and everything needed to reproduce it: the training
